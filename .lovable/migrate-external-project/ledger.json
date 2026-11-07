@@ -1,0 +1,18 @@
+{
+  "source": "code-archive: AmorLumen-Website.zip (static HTML/CSS/JS site, no build step)",
+  "capabilities": [
+    { "capability": "code: single-page site (hero, about, beliefs, programs, team, get involved, impact story, partners, contact, footer)", "source": "index.html, js/main.js", "outcome": "migrated to / route + src/site/interactions.ts", "status": "verified", "next_action": "none" },
+    { "capability": "design: styles, light/dark theme with saved choice, Google Fonts", "source": "css/styles.css", "outcome": "migrated unchanged to src/site/site.css; pre-paint theme script in root head", "status": "verified", "next_action": "none" },
+    { "capability": "field-of-light canvas animation + logo points", "source": "js/lightfield.js, js/logo-points.js", "outcome": "migrated to src/site/lightfield.ts + logo-points.ts", "status": "verified", "next_action": "none" },
+    { "capability": "translations (Papiamentu, English, Spanish, Dutch) + Youth/Partners panels", "source": "js/i18n.js", "outcome": "migrated to src/site/translations.ts + i18n.ts", "status": "verified", "next_action": "none" },
+    { "capability": "assets: logo / favicon", "source": "assets/amorlumen-logo.png", "outcome": "logo on CDN, 64px favicon in public/", "status": "verified", "next_action": "none" },
+    { "capability": "contact form email delivery", "source": "formsubmit.co AJAX endpoint (no account, no secret)", "outcome": "preserved external provider", "status": "verified (request payload checked against a mocked endpoint; no live email sent)", "next_action": "Owner sends one real message after publishing and clicks Activate in formsubmit's email" },
+    { "capability": "database / records", "source": "none detected", "outcome": "not applicable", "status": "verified", "next_action": "none" },
+    { "capability": "auth / users / authorization", "source": "none detected", "outcome": "not applicable", "status": "verified", "next_action": "none" },
+    { "capability": "uploaded files, schedules, webhooks, public APIs, payments, AI, analytics", "source": "none detected", "outcome": "not applicable", "status": "verified", "next_action": "none" },
+    { "capability": "secrets", "source": "none required", "outcome": "not applicable", "status": "verified", "next_action": "none" },
+    { "capability": "placeholder content carried from source (phone, Instagram link, team cards, founder photo)", "source": "index.html TODO comments", "outcome": "preserved as-is", "status": "accepted", "next_action": "Owner provides real details" },
+    { "capability": "cutover: publish + point domain", "source": "previously static hosting", "outcome": "user action", "status": "pending", "next_action": "Publish and connect domain when ready" },
+    { "capability": "verification", "source": "-", "outcome": "browser checks: desktop + mobile, theme, languages, cards, programs, drawer, impact story, form validation + success", "status": "verified", "next_action": "none" }
+  ]
+}

@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The AmorLumen one-page site renders static markup in `src/routes/index.tsx` (memoized, never re-renders) and all behaviour runs from `src/site/interactions.ts` in a `useEffect`; why: the original vanilla DOM scripts (i18n innerHTML swaps, canvas light field) own that DOM after hydration, so React state must not re-render it.
+- English copy lives in the page markup; other languages live in `src/site/translations.ts` under matching `data-i18n` keys; why: i18n reads English from the DOM at startup.
+- Site styling lives in `src/site/site.css` (imported by `src/styles.css`) and Tailwind preflight is intentionally not loaded; why: the stylesheet was designed against browser defaults with its own reset.
+- Site settings (contact inbox, default language) live in `src/site/config.ts`; the contact form posts to formsubmit.co from the browser; why: preserved from the source site, needs no secret.

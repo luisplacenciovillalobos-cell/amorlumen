@@ -27,13 +27,13 @@ export function initSite(signal: AbortSignal) {
   $<HTMLAnchorElement>("#contact-email-link").href = "mailto:" + SITE_CONFIG.contactEmail;
 
   // remember the English topic names so the email subject stays in English for the team
-  $$<HTMLOptionElement>("#f-topic option").forEach((o) => { o.dataset.en = o.textContent || ""; });
+  $$<HTMLOptionElement>("#f-topic option").forEach((o) => { o.dataset["en"] = o.textContent || ""; });
 
   /* ---------- hero title: split into letters (^…^ = red letters) ---------- */
   function splitHero() {
     let i = 0;
     $$(".hero-title .line").forEach((line) => {
-      const src = line.dataset.src || "";
+      const src = line.dataset["src"] || "";
       line.textContent = "";
       let red = false;
       src.trim().split(/\s+/).forEach((w, wi) => {
@@ -64,14 +64,14 @@ export function initSite(signal: AbortSignal) {
   document.addEventListener("click", (e) => { if (!langWrap.contains(e.target as Node)) setLangMenu(false); }, on);
   $$("[data-lang]", langMenu).forEach((b) => b.addEventListener("click", () => {
     setLangMenu(false);
-    if (b.dataset.lang !== I18N.lang) I18N.apply(b.dataset.lang!);
+    if (b.dataset["lang"] !== I18N.lang) I18N.apply(b.dataset["lang"]!);
   }, on));
   document.addEventListener("i18n:change", (e) => {
     const l = (e as CustomEvent<{ lang: string }>).detail.lang;
-    $("#lang-code").textContent = I18N.LANGS[l].code;
-    $$("[data-lang]", langMenu).forEach((b) => b.setAttribute("aria-checked", String(b.dataset.lang === l)));
+    $("#lang-code").textContent = I18N.langInfo(l).code;
+    $$("[data-lang]", langMenu).forEach((b) => b.setAttribute("aria-checked", String(b.dataset["lang"] === l)));
     splitHero();
-    if (drawer.classList.contains("open")) renderDrawer(drawer.dataset.kind!);
+    if (drawer.classList.contains("open")) renderDrawer(drawer.dataset["kind"]!);
     activeStage = -1; updateImpact();
     requestAnimationFrame(updateActive);
   }, on);
@@ -79,14 +79,14 @@ export function initSite(signal: AbortSignal) {
   /* ---------- light / dark ---------- */
   const root = document.documentElement, themeBtn = $("#theme-btn"), themeMeta = $('meta[name="theme-color"]');
   function syncTheme() {
-    const light = root.dataset.theme === "light";
+    const light = root.dataset["theme"] === "light";
     themeBtn.setAttribute("aria-pressed", String(light));
     themeMeta?.setAttribute("content", light ? "#f4f0f0" : "#171315");
   }
   themeBtn.addEventListener("click", () => {
-    const next = root.dataset.theme === "light" ? "dark" : "light";
+    const next = root.dataset["theme"] === "light" ? "dark" : "light";
     root.classList.add("theme-anim");
-    root.dataset.theme = next;
+    root.dataset["theme"] = next;
     try { localStorage.setItem("al-theme", next); } catch { /* storage unavailable */ }
     syncTheme();
     later(() => root.classList.remove("theme-anim"), 600);
@@ -121,25 +121,25 @@ export function initSite(signal: AbortSignal) {
     if (!inView) return;
     const p = Math.min(0.999, Math.max(0, -r.top / (r.height - innerHeight)));
     const idx = Math.floor(p * stages.length);
-    LightField.set(stages[idx].dataset.shape!, impactAnchor);
+    LightField.set(stages[idx].dataset["shape"]!, impactAnchor);
     if (idx === activeStage) return;
     activeStage = idx;
     stages.forEach((s, i) => s.classList.toggle("is-active", i === idx));
     bars.forEach((b, i) => b.classList.toggle("on", i <= idx));
     const st = stages[idx];
     const wasWord = countEl.classList.contains("word");
-    if (st.dataset.word) {
+    if (st.dataset["word"]) {
       cancelAnimationFrame(numAnim);
-      swapCount(() => { countEl.classList.add("word"); numEl.textContent = st.dataset.word!; plusEl.textContent = ""; });
+      swapCount(() => { countEl.classList.add("word"); numEl.textContent = st.dataset["word"]!; plusEl.textContent = ""; });
     } else if (wasWord) {
       swapCount(() => {
         countEl.classList.remove("word"); numEl.textContent = String(shownNum);
-        plusEl.textContent = st.dataset.plus || "";
-        animateNumber(+st.dataset.num!);
+        plusEl.textContent = st.dataset["plus"] || "";
+        animateNumber(+st.dataset["num"]!);
       });
     } else {
-      plusEl.textContent = st.dataset.plus || "";
-      animateNumber(+st.dataset.num!);
+      plusEl.textContent = st.dataset["plus"] || "";
+      animateNumber(+st.dataset["num"]!);
     }
   }
 
@@ -230,7 +230,7 @@ export function initSite(signal: AbortSignal) {
       if (p.classList.contains("is-open") && innerWidth > 900) { e.stopPropagation(); openPillar(pillars[(pillars.indexOf(p) + 1) % pillars.length]); }
     }, on);
   });
-  $$(".pillar-cta").forEach((a) => a.addEventListener("click", () => { topicSelect.value = a.dataset.topic!; }, on));
+  $$(".pillar-cta").forEach((a) => a.addEventListener("click", () => { topicSelect.value = a.dataset["topic"]!; }, on));
 
   /* ---------- belief flip cards ---------- */
   $$(".belief").forEach((card) => card.addEventListener("click", () => {
@@ -243,7 +243,7 @@ export function initSite(signal: AbortSignal) {
   let lastFocus: HTMLElement | null = null;
   function renderDrawer(kind: string) {
     const d = I18N.drawer(kind);
-    drawer.dataset.kind = kind;
+    drawer.dataset["kind"] = kind;
     $("#drawer-eyebrow").textContent = d.eyebrow;
     $("#drawer-title").textContent = d.title;
     $("#drawer-intro").textContent = d.intro;
@@ -273,7 +273,7 @@ export function initSite(signal: AbortSignal) {
     document.body.style.overflow = "";
     lastFocus?.focus();
   }
-  $$("[data-open]").forEach((b) => b.addEventListener("click", () => openDrawer(b.dataset.open!), on));
+  $$("[data-open]").forEach((b) => b.addEventListener("click", () => openDrawer(b.dataset["open"]!), on));
   $("#drawer-close").addEventListener("click", closeDrawer, on);
   backdrop.addEventListener("click", closeDrawer, on);
   document.addEventListener("keydown", (e) => {
@@ -284,7 +284,7 @@ export function initSite(signal: AbortSignal) {
   $("#drawer-body").addEventListener("click", (e) => {
     const a = (e.target as HTMLElement).closest<HTMLElement>("[data-topic]");
     if (!a) return;
-    topicSelect.value = a.dataset.topic!;
+    topicSelect.value = a.dataset["topic"]!;
     closeDrawer();
   }, on);
 
@@ -303,7 +303,7 @@ export function initSite(signal: AbortSignal) {
     const el = form.elements as unknown as Record<string, HTMLInputElement> & { topic: HTMLSelectElement };
     if (el._honey.value) return; // bot
 
-    const topicEn = el.topic.options[el.topic.selectedIndex].dataset.en;
+    const topicEn = el.topic.options[el.topic.selectedIndex].dataset["en"];
     submit.classList.add("loading"); submit.disabled = true;
     try {
       const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(SITE_CONFIG.contactEmail), {
@@ -313,7 +313,7 @@ export function initSite(signal: AbortSignal) {
           name: el.name.value.trim(),
           email: el.email.value.trim(),
           topic: topicEn,
-          language: I18N.LANGS[I18N.lang].name,
+          language: I18N.langInfo(I18N.lang).name,
           message: el.message.value.trim(),
           _subject: "New message from the AmorLumen website: " + topicEn,
           _replyto: el.email.value.trim(),

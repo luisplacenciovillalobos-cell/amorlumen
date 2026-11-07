@@ -1,6 +1,16 @@
-import { DRAWERS, LANGS, T } from "./translations";
+import { DRAWERS, LANGS, T, type Drawer } from "./translations";
 
 export type I18n = ReturnType<typeof createI18n>;
+
+const EN = (T["en"] ??= {});
+
+/** "placeholder:key,aria-label:key2" → [["placeholder","key"], ["aria-label","key2"]] */
+function attrPairs(el: HTMLElement): [string, string][] {
+  return (el.dataset["i18nAttr"] ?? "").split(",").map((pair) => {
+    const [attr = "", k = ""] = pair.split(":").map((s) => s.trim());
+    return [attr, k];
+  });
+}
 
 /* Applies translations to the rendered page. English is read from the page itself. */
 export function createI18n() {
@@ -11,23 +21,21 @@ export function createI18n() {
     if (captured) return;
     captured = true;
     document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
-      const k = el.dataset.i18n!;
-      if (!(k in T.en)) T.en[k] = el.innerHTML.trim();
+      const k = el.dataset["i18n"] ?? "";
+      if (!(k in EN)) EN[k] = el.innerHTML.trim();
     });
     document.querySelectorAll<HTMLElement>("[data-i18n-attr]").forEach((el) => {
-      el.dataset.i18nAttr!.split(",").forEach((pair) => {
-        const [attr, k] = pair.split(":").map((s) => s.trim());
-        if (!(k in T.en)) T.en[k] = el.getAttribute(attr) || "";
+      attrPairs(el).forEach(([attr, k]) => {
+        if (!(k in EN)) EN[k] = el.getAttribute(attr) || "";
       });
     });
     document.querySelectorAll<HTMLElement>("[data-i18n-split]").forEach((el) => {
-      const k = el.dataset.i18nSplit!;
-      if (!(k in T.en)) T.en[k] = el.dataset.src || "";
+      const k = el.dataset["i18nSplit"] ?? "";
+      if (!(k in EN)) EN[k] = el.dataset["src"] || "";
     });
   }
 
-  const t = (key: string): string =>
-    T[lang] && T[lang][key] != null ? T[lang][key] : T.en[key] != null ? T.en[key] : key;
+  const t = (key: string): string => T[lang]?.[key] ?? EN[key] ?? key;
 
   function apply(next: string) {
     capture();
@@ -35,16 +43,13 @@ export function createI18n() {
     document.documentElement.lang = lang;
     document.title = t("meta.title");
     document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
-      el.innerHTML = t(el.dataset.i18n!);
+      el.innerHTML = t(el.dataset["i18n"] ?? "");
     });
     document.querySelectorAll<HTMLElement>("[data-i18n-attr]").forEach((el) => {
-      el.dataset.i18nAttr!.split(",").forEach((pair) => {
-        const [attr, k] = pair.split(":").map((s) => s.trim());
-        el.setAttribute(attr, t(k));
-      });
+      attrPairs(el).forEach(([attr, k]) => el.setAttribute(attr, t(k)));
     });
     document.querySelectorAll<HTMLElement>("[data-i18n-split]").forEach((el) => {
-      el.dataset.src = t(el.dataset.i18nSplit!);
+      el.dataset["src"] = t(el.dataset["i18nSplit"] ?? "");
     });
     try {
       localStorage.setItem("al-lang", lang);
@@ -62,7 +67,7 @@ export function createI18n() {
       /* storage unavailable */
     }
     for (const l of navigator.languages || [navigator.language || ""]) {
-      const base = (l || "").toLowerCase().split("-")[0];
+      const base = (l || "").toLowerCase().split("-")[0] ?? "";
       if (base === "pap" || base === "pa") return "pap";
       if (LANGS[base]) return base;
     }
@@ -70,13 +75,13 @@ export function createI18n() {
   }
 
   return {
-    LANGS,
     t,
     apply,
     initial,
     get lang() {
       return lang;
     },
-    drawer: (kind: string) => (DRAWERS[lang] && DRAWERS[lang][kind]) || DRAWERS.en[kind],
+    langInfo: (l: string) => LANGS[l] ?? { name: "English", code: "EN" },
+    drawer: (kind: string): Drawer => (DRAWERS[lang]?.[kind] ?? DRAWERS["en"]?.[kind])!,
   };
 }

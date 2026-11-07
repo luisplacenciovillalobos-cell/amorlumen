@@ -430,7 +430,7 @@ const SiteMarkup = memo(function SiteMarkup() {
                   </select>
                 </div>
                 <div className="field"><label htmlFor="f-msg" data-i18n="form.msg">Your message</label><textarea id="f-msg" name="message" placeholder="Tell us a bit about what you have in mind…" data-i18n-attr="placeholder:form.msgPh" required></textarea></div>
-                <input className="hp" type="text" name="_honey" tabIndex="-1" autoComplete="off" aria-hidden="true" />
+                <input className="hp" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                 <button className="btn" type="submit" id="f-submit"><span className="label" data-i18n="form.send">Send message</span><span className="arrow">→</span><span className="spinner"></span></button>
                 <p className="form-status" id="form-status" role="status" aria-live="polite"></p>
               </form>

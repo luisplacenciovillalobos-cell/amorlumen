@@ -40,7 +40,7 @@ export function initLightField(canvas: HTMLCanvasElement, signal: AbortSignal): 
   const shuffle = <T>(a: T[]) => {
     for (let i = a.length - 1; i > 0; i--) {
       const j = (Math.random() * (i + 1)) | 0;
-      [a[i], a[j]] = [a[j], a[i]];
+      [a[i], a[j]] = [a[j]!, a[i]!];
     }
     return a;
   };
@@ -107,7 +107,7 @@ export function initLightField(canvas: HTMLCanvasElement, signal: AbortSignal): 
     anchor: Element | null = document.querySelector(".s-hero [data-anchor]"),
     intro = !reduce,
     idle = false;
-  let themeMix = document.documentElement.dataset.theme === "light" ? 1 : 0; // 0 = dark, 1 = light (eased)
+  let themeMix = document.documentElement.dataset["theme"] === "light" ? 1 : 0; // 0 = dark, 1 = light (eased)
   let pulseAt = 0; // heartbeat start time (form success)
 
   /* Layout is read on scroll/resize (and a slow fallback timer), never inside the draw loop. */
@@ -129,9 +129,9 @@ export function initLightField(canvas: HTMLCanvasElement, signal: AbortSignal): 
     }
     if (!intro) {
       if (!found) scene = "drift";
-      else if (found.dataset.scene !== "story") {
+      else if (found.dataset["scene"] !== "story") {
         // the impact story drives itself via set()
-        scene = found.dataset.scene!;
+        scene = found.dataset["scene"]!;
         anchor = found.querySelector("[data-anchor]");
       }
     }
@@ -215,15 +215,15 @@ export function initLightField(canvas: HTMLCanvasElement, signal: AbortSignal): 
 
     ctx.clearRect(0, 0, W, H);
     // light theme draws "ink" on paper; ease between the two over ~300ms so it fades with the page
-    const themeTarget = document.documentElement.dataset.theme === "light" ? 1 : 0;
+    const themeTarget = document.documentElement.dataset["theme"] === "light" ? 1 : 0;
     themeMix += (themeTarget - themeMix) * (reduce ? 1 : 0.15);
     if (Math.abs(themeTarget - themeMix) < 0.002) themeMix = themeTarget;
     const m = themeMix;
     ctx.globalCompositeOperation = m > 0.5 ? "source-over" : "lighter";
 
     for (let i = 0; i < N; i++) {
-      const p = parts[i];
-      const target = !offscreen && introPhase < 0 ? shape[i] : null;
+      const p = parts[i]!;
+      const target = !offscreen && introPhase < 0 ? (shape[i] ?? null) : null;
       let tx: number, ty: number, tc: RGB, ta: number, ts: number;
 
       if (introPhase === 0) {

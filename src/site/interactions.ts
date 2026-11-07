@@ -121,12 +121,12 @@ export function initSite(signal: AbortSignal) {
     if (!inView) return;
     const p = Math.min(0.999, Math.max(0, -r.top / (r.height - innerHeight)));
     const idx = Math.floor(p * stages.length);
-    LightField.set(stages[idx].dataset["shape"]!, impactAnchor);
+    LightField.set(stages[idx]?.dataset["shape"] ?? "drift", impactAnchor);
     if (idx === activeStage) return;
     activeStage = idx;
     stages.forEach((s, i) => s.classList.toggle("is-active", i === idx));
     bars.forEach((b, i) => b.classList.toggle("on", i <= idx));
-    const st = stages[idx];
+    const st = stages[idx]!;
     const wasWord = countEl.classList.contains("word");
     if (st.dataset["word"]) {
       cancelAnimationFrame(numAnim);
@@ -174,7 +174,7 @@ export function initSite(signal: AbortSignal) {
   function updateActive() {
     const mid = innerHeight * 0.45;
     let current: HTMLElement | null = null;
-    sections.forEach((s, i) => { if (s) { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom >= mid) current = links[i]; } });
+    sections.forEach((s, i) => { if (s) { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom >= mid) current = links[i] ?? null; } });
     links.forEach((a) => a.classList.toggle("active", a === current));
     moveIndicator(current);
   }
@@ -227,7 +227,7 @@ export function initSite(signal: AbortSignal) {
       openPillar(p);
     }, on);
     $(".toggle", p).addEventListener("click", (e) => {
-      if (p.classList.contains("is-open") && innerWidth > 900) { e.stopPropagation(); openPillar(pillars[(pillars.indexOf(p) + 1) % pillars.length]); }
+      if (p.classList.contains("is-open") && innerWidth > 900) { e.stopPropagation(); openPillar(pillars[(pillars.indexOf(p) + 1) % pillars.length]!); }
     }, on);
   });
   $$(".pillar-cta").forEach((a) => a.addEventListener("click", () => { topicSelect.value = a.dataset["topic"]!; }, on));
@@ -300,23 +300,24 @@ export function initSite(signal: AbortSignal) {
       if (bad) ok = false;
     });
     if (!ok) { status.classList.add("err"); status.textContent = I18N.t("form.err"); return; }
-    const el = form.elements as unknown as Record<string, HTMLInputElement> & { topic: HTMLSelectElement };
-    if (el._honey.value) return; // bot
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+      const topic = form.elements.namedItem("topic") as HTMLSelectElement;
+    if (field("_honey").value) return; // bot
 
-    const topicEn = el.topic.options[el.topic.selectedIndex].dataset["en"];
+    const topicEn = topic.options[topic.selectedIndex]?.dataset["en"] ?? topic.value;
     submit.classList.add("loading"); submit.disabled = true;
     try {
       const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(SITE_CONFIG.contactEmail), {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          name: el.name.value.trim(),
-          email: el.email.value.trim(),
+          name: field("name").value.trim(),
+          email: field("email").value.trim(),
           topic: topicEn,
           language: I18N.langInfo(I18N.lang).name,
-          message: el.message.value.trim(),
+          message: field("message").value.trim(),
           _subject: "New message from the AmorLumen website: " + topicEn,
-          _replyto: el.email.value.trim(),
+          _replyto: field("email").value.trim(),
           _template: "table",
           _captcha: "false",
         }),

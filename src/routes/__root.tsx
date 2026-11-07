@@ -81,21 +81,41 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "theme-color", content: "#171315" },
+      { title: "AmorLumen Foundation" },
+      {
+        name: "description",
+        content:
+          "AmorLumen Foundation helps young people in Curaçao build self-worth, emotional awareness and resilience.",
+      },
+      { name: "author", content: "AmorLumen Foundation" },
+      { property: "og:title", content: "AmorLumen Foundation" },
+      {
+        property: "og:description",
+        content: "Creating a LoVing World — one young person discovering their light at a time.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+    ],
+    // apply the saved light/dark choice before anything paints
+    scripts: [
+      {
+        children:
+          'try { var t = localStorage.getItem("al-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}',
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -106,7 +126,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // theme + language are set on <html> by the browser scripts before/after hydration
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

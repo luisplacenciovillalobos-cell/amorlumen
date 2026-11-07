@@ -49,7 +49,7 @@ const SiteMarkup = memo(function SiteMarkup() {
       <canvas id="field" aria-hidden="true"></canvas>
 
       {/* ============ NAV — floating pill ============
-           Text marked data-i18n="key" is translated by js/i18n.js (English is read from this page). */}
+           Text marked data-i18n="key" is translated by src/site/translations.ts (English is read from this page). */}
       <header className="nav" id="nav">
         <a href="#top" className="brand" aria-label="AmorLumen Foundation home">
           <img src={logo.url} alt="" />
@@ -195,7 +195,7 @@ const SiteMarkup = memo(function SiteMarkup() {
             </div>
 
             {/* Program topics: click a card to open it. To add session details (duration, age group, format),
-                 add another <li> to the .pillar-points list inside that topic (and to each language in js/i18n.js). */}
+                 add another <li> to the .pillar-points list inside that topic (and to each language in src/site/translations.ts). */}
             <div className="pillars" id="pillars">
               <article className="pillar reveal is-open">
                 <button className="pillar-head" aria-expanded="true" aria-controls="pb-1"><span className="num">01</span><h3 data-i18n="p1.t">Self-awareness</h3><span className="toggle" aria-hidden="true"></span></button>

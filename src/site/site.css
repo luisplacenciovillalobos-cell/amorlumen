@@ -473,7 +473,7 @@ main { position: relative; z-index: 1; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .footer { margin-top: 120px; padding: 0 0 30px; }
-.footer-big { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(48px, 12.5vw, 200px); letter-spacing: -0.06em; line-height: .8; text-align: center; color: var(--paper); user-select: none; padding-bottom: 36px; white-space: nowrap; }
+.footer-big { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(36px, 11vw, 156px); letter-spacing: -0.06em; line-height: .8; text-align: center; color: var(--paper); user-select: none; padding-bottom: 36px; white-space: nowrap; }
 .footer-big span { color: var(--red); }
 .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--pebble); font-size: 14px; border-top: 1px solid rgba(255,255,255,.1); padding-top: 26px; }
 .footer-row a { color: var(--mist); text-decoration: none; }

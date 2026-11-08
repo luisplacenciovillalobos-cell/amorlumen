@@ -580,6 +580,9 @@ main { position: relative; z-index: 1; }
   .form { padding: 26px 20px; }
   .form .row2 { grid-template-columns: 1fr; }
   .founder-card { padding: 28px 24px; }
+  /* phones: stack Amor / + / Lumen so the plus sits between the words instead of trailing Amor */
+  .name-split { flex-direction: column; gap: 4px; }
+  .name-split i { height: auto; line-height: 1; padding-left: 4px; }
   .drawer-head, .drawer-body { padding-left: 22px; padding-right: 22px; }
   .drawer-head h3 { font-size: 48px; }
 }

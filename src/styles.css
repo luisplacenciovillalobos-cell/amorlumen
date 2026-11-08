@@ -17,8 +17,8 @@
  * defined in site.css: ink background, paper text, logo red as the primary.
  */
 @theme inline {
-  --font-sans: "Instrument Sans", "Segoe UI", sans-serif;
-  --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --font-sans: "Montserrat", "Segoe UI", sans-serif;
+  --font-display: "Montserrat", "Segoe UI", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

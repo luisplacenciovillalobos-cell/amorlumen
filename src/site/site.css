@@ -354,7 +354,8 @@ main { position: relative; z-index: 1; }
 .door:hover::before { transform: translateY(-16%); }
 .door:hover { transform: translateY(-6px); }
 .door .tag { background: var(--paper); color: var(--ink); }
-.door h3 { color: var(--paper); font-size: clamp(56px, 7vw, 112px); font-weight: 800; letter-spacing: -0.055em; line-height: .85; text-transform: uppercase; margin-top: 22px; }
+.door { container-type: inline-size; }
+.door h3 { color: var(--paper); font-size: clamp(40px, 15cqi, 96px); overflow-wrap: anywhere; font-weight: 800; letter-spacing: -0.055em; line-height: .85; text-transform: uppercase; margin-top: 22px; }
 .door p { max-width: 420px; font-size: 18px; opacity: .92; }
 .door .open-btn { display: inline-flex; align-items: center; gap: 14px; font-weight: 600; margin-top: 24px; }
 .door .open-btn i { width: 56px; height: 56px; border-radius: 50%; background: var(--paper); color: var(--ink); display: grid; place-items: center; font-style: normal; font-size: 26px; transition: transform 300ms var(--ease-ui); }

@@ -3,6 +3,7 @@
    Runs once in the browser after the page is on screen.
    ========================================================= */
 import { SITE_CONFIG } from "./config";
+import { sendContactMessage } from "./contact.functions";
 import { createI18n } from "./i18n";
 import { initLightField } from "./lightfield";
 
@@ -288,7 +289,7 @@ export function initSite(signal: AbortSignal) {
     closeDrawer();
   }, on);
 
-  /* ---------- contact form → email (formsubmit.co) ---------- */
+  /* ---------- contact form → email (Resend, via server function) ---------- */
   const form = $<HTMLFormElement>("#contact-form"), status = $("#form-status"), submit = $<HTMLButtonElement>("#f-submit");
   form.addEventListener("submit", async (e) => {
     e.preventDefault();

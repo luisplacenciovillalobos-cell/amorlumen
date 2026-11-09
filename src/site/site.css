@@ -333,6 +333,17 @@ main { position: relative; z-index: 1; }
 .member-lead h3 { color: var(--paper); font-size: clamp(36px, 4vw, 52px); font-weight: 800; letter-spacing: -0.04em; line-height: .95; }
 .member-lead .tag { margin-top: 14px; }
 .member-lead p { margin-top: 18px; font-size: 17px; }
+.member-lead .role { display: inline-block; margin-top: 14px; padding: 8px 14px; border-radius: 18px; background: var(--red); color: var(--paper); font-size: 13px; font-weight: 600; line-height: 1.4; }
+.member-lead .bio:empty, .member .bio { display: none; }
+.member-lead .bio { display: block; }
+[data-member].member { cursor: pointer; }
+[data-member].member:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.member .avatar img { filter: grayscale(1); transition: filter .3s; }
+.member:hover .avatar img, .member:focus-visible .avatar img { filter: none; }
+.member .role { transition: color .3s; }
+[data-member].member .role { color: var(--pebble); }
+[data-member].member:hover .role, [data-member].member:focus-visible .role { color: var(--red); }
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
 .member-list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .member { background: var(--fog); border-radius: var(--r-large); padding: 26px; display: flex; flex-direction: column; gap: 18px; transition: background .3s; }
 .member:hover { background: var(--blush); }

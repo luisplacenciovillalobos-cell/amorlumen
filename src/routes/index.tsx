@@ -276,23 +276,23 @@ const SiteMarkup = memo(function SiteMarkup() {
               </div>
 
               <div className="team-layout">
-                <article className="member-lead reveal">
+                <article className="member-lead reveal" data-member="deveni">
                   <div className="avatar">DB<img src={photoDeveni.url} alt="Deveni Baloriano" loading="lazy" /></div>
                   <div>
                     <h3>Deveni Baloriano</h3>
-                    <span className="tag on-dark" data-i18n="team.founder">Founder</span>
-                    <p data-i18n="team.bio">Deveni started AmorLumen after seeing how many young people in Curaçao struggle with self-doubt and the lack of safe spaces to talk about emotional well-being, and set out to give them the tools to discover their own light.</p>
+                    <p className="role"><span data-i18n="team.founder">Founder</span></p>
+                    <p className="bio" data-i18n="team.bio">Deveni started AmorLumen after seeing how many young people in Curaçao struggle with self-doubt and the lack of safe spaces to talk about emotional well-being, and set out to give them the tools to discover their own light.</p>
                   </div>
                 </article>
 
                 <div className="member-list">
-                  {/* Team members: photo sits inside .avatar over the initials */}
-                  <article className="member reveal" style={{ "--d": ".05s" } as CSSProperties}><div className="avatar">CS<img src={photoChidubem.url} alt="Chidubem Sanokho" loading="lazy" /></div><div><h3>Chidubem Sanokho</h3><p className="role"><span data-i18n="role.creator">Content Creator</span>&nbsp;· <span data-i18n="role.editor">Editor</span></p></div></article>
-                  <article className="member reveal" style={{ "--d": ".10s" } as CSSProperties}><div className="avatar">LP<img src={photoLuis.url} alt="Luis Placencio" loading="lazy" /></div><div><h3>Luis Placencio</h3><p className="role"><span data-i18n="role.presenter">Presenter</span>&nbsp;· <span data-i18n="role.initiator">Initiator</span>&nbsp;· <span data-i18n="role.pm">Project Manager</span></p></div></article>
-                  <article className="member reveal" style={{ "--d": ".15s" } as CSSProperties}><div className="avatar">DM<img src={photoDhanee.url} alt="Dhanee Martis" loading="lazy" /></div><div><h3>Dhanee Martis</h3><p className="role"><span data-i18n="role.notetaker">Notetaker</span></p></div></article>
-                  <article className="member reveal" style={{ "--d": ".20s" } as CSSProperties}><div className="avatar">NL<img src={photoNathaniel.url} alt="Nathaniel de Lima" loading="lazy" /></div><div><h3>Nathaniel de Lima</h3><p className="role"><span data-i18n="role.initiator">Initiator</span>&nbsp;· <span data-i18n="role.creator">Content Creator</span>&nbsp;· <span data-i18n="role.editor">Editor</span></p></div></article>
-                  <article className="member reveal" style={{ "--d": ".25s" } as CSSProperties}><div className="avatar">KL<img src={photoKyana.url} alt="Kyana Ling" loading="lazy" /></div><div><h3>Kyana Ling</h3><p className="role"><span data-i18n="role.presenter">Presenter</span>&nbsp;· <span data-i18n="role.initiator">Initiator</span>&nbsp;· <span data-i18n="role.finance">Financial Management</span></p></div></article>
-                  <article className="member reveal" style={{ "--d": ".30s" } as CSSProperties}><div className="avatar">CM<img src={photoChandler.url} alt="Chandler Martis" loading="lazy" /></div><div><h3>Chandler Martis</h3><p className="role"><span data-i18n="role.presenter">Presenter</span>&nbsp;· <span data-i18n="role.initiator">Initiator</span></p></div></article>
+                  {/* Team members: clicking a card swaps it into the big card (see interactions.ts) */}
+                  <article className="member reveal" data-member="chidubem" style={{ "--d": ".05s" } as CSSProperties}><div className="avatar">CS<img src={photoChidubem.url} alt="Chidubem Sanokho" loading="lazy" /></div><div><h3>Chidubem Sanokho</h3><p className="role"><span data-i18n="role.creator">Content Creator</span>&nbsp;· <span data-i18n="role.editor">Editor</span></p></div></article>
+                  <article className="member reveal" data-member="luis" style={{ "--d": ".10s" } as CSSProperties}><div className="avatar">LP<img src={photoLuis.url} alt="Luis Placencio" loading="lazy" /></div><div><h3>Luis Placencio</h3><p className="role"><span data-i18n="role.presenter">Presenter</span>&nbsp;· <span data-i18n="role.initiator">Initiator</span>&nbsp;· <span data-i18n="role.pm">Project Manager</span></p></div></article>
+                  <article className="member reveal" data-member="dhanee" style={{ "--d": ".15s" } as CSSProperties}><div className="avatar">DM<img src={photoDhanee.url} alt="Dhanee Martis" loading="lazy" /></div><div><h3>Dhanee Martis</h3><p className="role"><span data-i18n="role.notetaker">Notetaker</span></p></div></article>
+                  <article className="member reveal" data-member="nathaniel" style={{ "--d": ".20s" } as CSSProperties}><div className="avatar">NL<img src={photoNathaniel.url} alt="Nathaniel de Lima" loading="lazy" /></div><div><h3>Nathaniel de Lima</h3><p className="role"><span data-i18n="role.initiator">Initiator</span>&nbsp;· <span data-i18n="role.creator">Content Creator</span>&nbsp;· <span data-i18n="role.editor">Editor</span></p></div></article>
+                  <article className="member reveal" data-member="kyana" style={{ "--d": ".25s" } as CSSProperties}><div className="avatar">KL<img src={photoKyana.url} alt="Kyana Ling" loading="lazy" /></div><div><h3>Kyana Ling</h3><p className="role"><span data-i18n="role.presenter">Presenter</span>&nbsp;· <span data-i18n="role.initiator">Initiator</span>&nbsp;· <span data-i18n="role.finance">Financial Management</span></p></div></article>
+                  <article className="member reveal" data-member="chandler" style={{ "--d": ".30s" } as CSSProperties}><div className="avatar">CM<img src={photoChandler.url} alt="Chandler Martis" loading="lazy" /></div><div><h3>Chandler Martis</h3><p className="role"><span data-i18n="role.presenter">Presenter</span>&nbsp;· <span data-i18n="role.initiator">Initiator</span></p></div></article>
                 </div>
               </div>
             </div>

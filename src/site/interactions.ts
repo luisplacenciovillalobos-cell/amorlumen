@@ -307,23 +307,15 @@ export function initSite(signal: AbortSignal) {
     const topicEn = topic.options[topic.selectedIndex]?.dataset["en"] ?? topic.value;
     submit.classList.add("loading"); submit.disabled = true;
     try {
-      const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(SITE_CONFIG.contactEmail), {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
+      await sendContactMessage({
+        data: {
           name: field("name").value.trim(),
           email: field("email").value.trim(),
           topic: topicEn,
           language: I18N.langInfo(I18N.lang).name,
           message: field("message").value.trim(),
-          _subject: "New message from the AmorLumen website: " + topicEn,
-          _replyto: field("email").value.trim(),
-          _template: "table",
-          _captcha: "false",
-        }),
+        },
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success === "false" || data.success === false) throw new Error(data.message || "Send failed");
       form.reset();
       status.classList.add("ok");
       const msg = I18N.t("form.ok").replace(/\s*♥\s*$/, "");

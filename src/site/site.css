@@ -441,7 +441,7 @@ main { position: relative; z-index: 1; }
 .contact-list .ic { width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: var(--paper); display: grid; place-items: center; flex: none; }
 .contact-list .ic svg { width: 19px; height: 19px; }
 .contact-list small { display: block; color: var(--pebble); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
-.contact-list b { color: var(--paper); font-weight: 600; overflow-wrap: anywhere; }
+.contact-list b { color: var(--paper); font-weight: 600; overflow-wrap: break-word; }
 .contact-list a > span:last-child { min-width: 0; }
 
 .form { background: var(--paper); color: var(--charcoal); border-radius: var(--r-large); padding: 40px; display: grid; gap: 16px; }

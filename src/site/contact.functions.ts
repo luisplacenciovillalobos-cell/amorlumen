@@ -48,7 +48,7 @@ export const sendContactMessage = createServerFn({ method: "POST" })
       },
       body: JSON.stringify({
         from: SITE_CONFIG.emailFrom,
-        to: [SITE_CONFIG.contactEmail],
+        to: [SITE_CONFIG.inboxEmail],
         reply_to: data.email,
         subject: `New message from the AmorLumen website: ${data.topic}`,
         html,

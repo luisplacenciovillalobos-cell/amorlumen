@@ -1,7 +1,9 @@
 /* ---------- SITE CONFIG ---------- */
 export const SITE_CONFIG = {
-  // Messages from the contact form are delivered here (sent through Resend).
+  // Public address shown on the site (e.g. in the "email us directly" fallback).
   contactEmail: "info@amorlumen.org",
+  // Messages from the contact form are delivered here (sent through Resend).
+  inboxEmail: "amorlumenfoundation@gmail.com",
   // Sender shown on those emails. "onboarding@resend.dev" only delivers to the email address of the
   // Resend account itself; after verifying amorlumen.org in Resend, switch to e.g. "website@amorlumen.org".
   emailFrom: "AmorLumen Website <onboarding@resend.dev>",

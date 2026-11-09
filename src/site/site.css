@@ -338,7 +338,8 @@ main { position: relative; z-index: 1; }
 .member:hover { background: var(--blush); }
 .member .avatar { width: 96px; height: 96px; background: var(--paper); color: var(--pebble); font-size: 36px; box-shadow: var(--hairline); }
 .member:hover .avatar { transform: rotate(-8deg); }
-.member h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.member h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.member .role span { white-space: nowrap; }
 .member .role { color: var(--red); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
 .member .bio { font-size: 15px; margin-top: 8px; color: var(--slate); }
 .member.placeholder h3 { color: var(--slate); }

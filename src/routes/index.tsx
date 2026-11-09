@@ -2,6 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { memo, useEffect, type CSSProperties } from "react";
 
 import logo from "@/assets/amorlumen-logo.png.asset.json";
+import photoDeveni from "@/assets/team/deveni.jpg.asset.json";
+import photoChidubem from "@/assets/team/chidubem.jpg.asset.json";
+import photoLuis from "@/assets/team/luis.jpg.asset.json";
+import photoDhanee from "@/assets/team/dhanee.jpg.asset.json";
+import photoNathaniel from "@/assets/team/nathaniel.jpg.asset.json";
+import photoKyana from "@/assets/team/kyana.jpg.asset.json";
+import photoChandler from "@/assets/team/chandler.jpg.asset.json";
 import { initSite } from "@/site/interactions";
 
 const TITLE = "AmorLumen Foundation — Creating a LoVing World | Curaçao";
@@ -270,8 +277,7 @@ const SiteMarkup = memo(function SiteMarkup() {
 
               <div className="team-layout">
                 <article className="member-lead reveal">
-                  {/* To add a photo: <img src="assets/team/deveni.jpg" alt="Deveni Baloriano" /> inside .avatar */}
-                  <div className="avatar">DB</div>
+                  <div className="avatar">DB<img src={photoDeveni.url} alt="Deveni Baloriano" loading="lazy" /></div>
                   <div>
                     <h3>Deveni Baloriano</h3>
                     <span className="tag on-dark" data-i18n="team.founder">Founder</span>
@@ -280,13 +286,13 @@ const SiteMarkup = memo(function SiteMarkup() {
                 </article>
 
                 <div className="member-list">
-                  {/* Team members: to add a photo, put <img src="..." alt="Name" /> inside .avatar */}
-                  <article className="member reveal" style={{ "--d": ".05s" } as CSSProperties}><div className="avatar">CS</div><div><h3>Chidubem Sanokho</h3><p className="role"><span data-i18n="role.creator">Content Creator</span>&nbsp;· <span data-i18n="role.editor">Editor</span></p></div></article>
-                  <article className="member reveal" style={{ "--d": ".10s" } as CSSProperties}><div className="avatar">LP</div><div><h3>Luis Placencio</h3><p className="role"><span data-i18n="role.presenter">Presenter</span>&nbsp;· <span data-i18n="role.initiator">Initiator</span>&nbsp;· <span data-i18n="role.pm">Project Manager</span></p></div></article>
-                  <article className="member reveal" style={{ "--d": ".15s" } as CSSProperties}><div className="avatar">DM</div><div><h3>Dhanee Martis</h3><p className="role"><span data-i18n="role.notetaker">Notetaker</span></p></div></article>
-                  <article className="member reveal" style={{ "--d": ".20s" } as CSSProperties}><div className="avatar">NL</div><div><h3>Nathaniel de Lima</h3><p className="role"><span data-i18n="role.initiator">Initiator</span>&nbsp;· <span data-i18n="role.creator">Content Creator</span>&nbsp;· <span data-i18n="role.editor">Editor</span></p></div></article>
-                  <article className="member reveal" style={{ "--d": ".25s" } as CSSProperties}><div className="avatar">KL</div><div><h3>Kyana Ling</h3><p className="role"><span data-i18n="role.presenter">Presenter</span>&nbsp;· <span data-i18n="role.initiator">Initiator</span>&nbsp;· <span data-i18n="role.finance">Financial Management</span></p></div></article>
-                  <article className="member reveal" style={{ "--d": ".30s" } as CSSProperties}><div className="avatar">CM</div><div><h3>Chandler Martis</h3><p className="role"><span data-i18n="role.presenter">Presenter</span>&nbsp;· <span data-i18n="role.initiator">Initiator</span></p></div></article>
+                  {/* Team members: photo sits inside .avatar over the initials */}
+                  <article className="member reveal" style={{ "--d": ".05s" } as CSSProperties}><div className="avatar">CS<img src={photoChidubem.url} alt="Chidubem Sanokho" loading="lazy" /></div><div><h3>Chidubem Sanokho</h3><p className="role"><span data-i18n="role.creator">Content Creator</span>&nbsp;· <span data-i18n="role.editor">Editor</span></p></div></article>
+                  <article className="member reveal" style={{ "--d": ".10s" } as CSSProperties}><div className="avatar">LP<img src={photoLuis.url} alt="Luis Placencio" loading="lazy" /></div><div><h3>Luis Placencio</h3><p className="role"><span data-i18n="role.presenter">Presenter</span>&nbsp;· <span data-i18n="role.initiator">Initiator</span>&nbsp;· <span data-i18n="role.pm">Project Manager</span></p></div></article>
+                  <article className="member reveal" style={{ "--d": ".15s" } as CSSProperties}><div className="avatar">DM<img src={photoDhanee.url} alt="Dhanee Martis" loading="lazy" /></div><div><h3>Dhanee Martis</h3><p className="role"><span data-i18n="role.notetaker">Notetaker</span></p></div></article>
+                  <article className="member reveal" style={{ "--d": ".20s" } as CSSProperties}><div className="avatar">NL<img src={photoNathaniel.url} alt="Nathaniel de Lima" loading="lazy" /></div><div><h3>Nathaniel de Lima</h3><p className="role"><span data-i18n="role.initiator">Initiator</span>&nbsp;· <span data-i18n="role.creator">Content Creator</span>&nbsp;· <span data-i18n="role.editor">Editor</span></p></div></article>
+                  <article className="member reveal" style={{ "--d": ".25s" } as CSSProperties}><div className="avatar">KL<img src={photoKyana.url} alt="Kyana Ling" loading="lazy" /></div><div><h3>Kyana Ling</h3><p className="role"><span data-i18n="role.presenter">Presenter</span>&nbsp;· <span data-i18n="role.initiator">Initiator</span>&nbsp;· <span data-i18n="role.finance">Financial Management</span></p></div></article>
+                  <article className="member reveal" style={{ "--d": ".30s" } as CSSProperties}><div className="avatar">CM<img src={photoChandler.url} alt="Chandler Martis" loading="lazy" /></div><div><h3>Chandler Martis</h3><p className="role"><span data-i18n="role.presenter">Presenter</span>&nbsp;· <span data-i18n="role.initiator">Initiator</span></p></div></article>
                 </div>
               </div>
             </div>

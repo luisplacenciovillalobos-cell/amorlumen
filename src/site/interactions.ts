@@ -289,6 +289,46 @@ export function initSite(signal: AbortSignal) {
     closeDrawer();
   }, on);
 
+  /* ---------- team: click a member to show them in the big card ---------- */
+  const members = $$<HTMLElement>("[data-member]");
+  const syncMember = (el: HTMLElement) => {
+    const isLead = el.classList.contains("member-lead");
+    el.setAttribute("aria-pressed", String(isLead));
+    el.tabIndex = isLead ? -1 : 0;
+  };
+  members.forEach((el) => {
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", el.querySelector("h3")?.textContent ?? "");
+    el.style.setProperty("view-transition-name", "member-" + el.dataset["member"]);
+    syncMember(el);
+  });
+  const showMember = (picked: HTMLElement) => {
+    const lead = $<HTMLElement>("[data-member].member-lead");
+    if (!lead || picked === lead) return;
+    const swap = () => {
+      const list = picked.parentNode!, slot = picked.nextSibling;
+      lead.replaceWith(picked);
+      list.insertBefore(lead, slot);
+      lead.classList.replace("member-lead", "member");
+      picked.classList.replace("member", "member-lead");
+      [lead, picked].forEach(syncMember);
+    };
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
+    const done = !reduceMotion && doc.startViewTransition ? doc.startViewTransition(swap).finished : (swap(), Promise.resolve());
+    done.finally(() => {
+      const r = picked.getBoundingClientRect();
+      if (r.top < 0 || r.top > innerHeight * 0.6) picked.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    });
+  };
+  members.forEach((el) => {
+    el.addEventListener("click", () => showMember(el), on);
+    el.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      showMember(el);
+    }, on);
+  });
+
   /* ---------- contact form → email (Resend, via server function) ---------- */
   const form = $<HTMLFormElement>("#contact-form"), status = $("#form-status"), submit = $<HTMLButtonElement>("#f-submit");
   form.addEventListener("submit", async (e) => {

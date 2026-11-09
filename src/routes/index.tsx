@@ -280,11 +280,13 @@ const SiteMarkup = memo(function SiteMarkup() {
                 </article>
 
                 <div className="member-list">
-                  {/* Placeholder team members: replace name, role, bio (remove the data-i18n on real names); add <img /> inside .avatar */}
-                  <article className="member placeholder reveal" style={{ "--d": ".05s" } as CSSProperties}><div className="avatar">?</div><div><h3 data-i18n="ph.name">Team member name</h3><p className="role" data-i18n="ph.role">Role</p><p className="bio" data-i18n="ph.bio">Short bio, one or two sentences.</p></div></article>
-                  <article className="member placeholder reveal" style={{ "--d": ".1s" } as CSSProperties}><div className="avatar">?</div><div><h3 data-i18n="ph.name">Team member name</h3><p className="role" data-i18n="ph.role">Role</p><p className="bio" data-i18n="ph.bio">Short bio, one or two sentences.</p></div></article>
-                  <article className="member placeholder reveal" style={{ "--d": ".15s" } as CSSProperties}><div className="avatar">?</div><div><h3 data-i18n="ph.name">Team member name</h3><p className="role" data-i18n="ph.role">Role</p><p className="bio" data-i18n="ph.bio">Short bio, one or two sentences.</p></div></article>
-                  <article className="member placeholder reveal" style={{ "--d": ".2s" } as CSSProperties}><div className="avatar">?</div><div><h3 data-i18n="ph.name">Team member name</h3><p className="role" data-i18n="ph.role">Role</p><p className="bio" data-i18n="ph.bio">Short bio, one or two sentences.</p></div></article>
+                  {/* Team members: to add a photo, put <img src="..." alt="Name" /> inside .avatar */}
+                  <article className="member reveal" style={{ "--d": ".05s" } as CSSProperties}><div className="avatar">CS</div><div><h3>Chidubem Sanokho</h3><p className="role"><span data-i18n="role.creator">Content Creator</span> · <span data-i18n="role.editor">Editor</span></p></div></article>
+                  <article className="member reveal" style={{ "--d": ".10s" } as CSSProperties}><div className="avatar">LP</div><div><h3>Luis Placencio</h3><p className="role"><span data-i18n="role.presenter">Presenter</span> · <span data-i18n="role.initiator">Initiator</span> · <span data-i18n="role.pm">Project Manager</span></p></div></article>
+                  <article className="member reveal" style={{ "--d": ".15s" } as CSSProperties}><div className="avatar">DM</div><div><h3>Dhanee Martis</h3><p className="role"><span data-i18n="role.notetaker">Notetaker</span></p></div></article>
+                  <article className="member reveal" style={{ "--d": ".20s" } as CSSProperties}><div className="avatar">NL</div><div><h3>Nathaniel de Lima</h3><p className="role"><span data-i18n="role.initiator">Initiator</span> · <span data-i18n="role.creator">Content Creator</span> · <span data-i18n="role.editor">Editor</span></p></div></article>
+                  <article className="member reveal" style={{ "--d": ".25s" } as CSSProperties}><div className="avatar">KL</div><div><h3>Kyana Ling</h3><p className="role"><span data-i18n="role.presenter">Presenter</span> · <span data-i18n="role.initiator">Initiator</span> · <span data-i18n="role.finance">Financial Management</span></p></div></article>
+                  <article className="member reveal" style={{ "--d": ".30s" } as CSSProperties}><div className="avatar">CM</div><div><h3>Chandler Martis</h3><p className="role"><span data-i18n="role.presenter">Presenter</span> · <span data-i18n="role.initiator">Initiator</span></p></div></article>
                 </div>
               </div>
             </div>

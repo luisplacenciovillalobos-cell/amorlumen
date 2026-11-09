@@ -24,7 +24,7 @@ export function initSite(signal: AbortSignal) {
   const LightField = initLightField($<HTMLCanvasElement>("#field"), signal);
 
   $("#year").textContent = String(new Date().getFullYear());
-  $("#contact-email-text").textContent = SITE_CONFIG.contactEmail;
+  $("#contact-email-text").innerHTML = SITE_CONFIG.contactEmail.replace("@", "<wbr>@"); // break before @ on narrow screens
   $<HTMLAnchorElement>("#contact-email-link").href = "mailto:" + SITE_CONFIG.contactEmail;
 
   // remember the English topic names so the email subject stays in English for the team

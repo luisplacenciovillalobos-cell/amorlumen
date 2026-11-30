@@ -71,6 +71,7 @@ const SiteMarkup = memo(function SiteMarkup() {
           <a href="#team" data-i18n="nav.team">Team</a>
           <a href="#involve" data-i18n="nav.involve">Get involved</a>
           <a href="#projects" data-i18n="nav.impact">Impact</a>
+          <a href="#donate" data-i18n="nav.donate">Donate</a>
           <a href="#contact" data-i18n="nav.contact">Contact</a>
         </nav>
         <div className="nav-tools">
@@ -321,6 +322,27 @@ const SiteMarkup = memo(function SiteMarkup() {
                     <span className="open-btn"><i>+</i><span data-i18n="inv.explore">Explore</span></span>
                   </div>
                 </button>
+              </div>
+
+              {/* Donations: bank transfer details. To change the account, edit the <dd> values below. */}
+              <div className="donate reveal" id="donate">
+                <div className="donate-copy">
+                  <span className="tag dark-tag" data-i18n="don.tag">Support our work</span>
+                  <h3 data-i18n="don.title">Donate</h3>
+                  <p data-i18n="don.p">Every donation helps us reach more young people in schools and communities across Curaçao. You can transfer directly to our bank account.</p>
+                  <p className="donate-note" data-i18n="don.note">Please mention “Donation” and your name in the payment description.</p>
+                  <a href="#contact" className="text-link" data-topic="donation" data-i18n="don.ask">Questions about donating? Contact us</a>
+                </div>
+                <dl className="bank">
+                  <div><dt data-i18n="don.bank">Bank</dt><dd>MCB Curaçao</dd></div>
+                  <div><dt data-i18n="don.holder">Account holder</dt><dd>AmorLumen Foundation</dd></div>
+                  <div className="bank-acct">
+                    <dt data-i18n="don.acct">Account number</dt>
+                    <dd><span id="donate-acct">37376106</span>
+                      <button type="button" className="copy-btn" id="donate-copy" data-copy="37376106"><span data-i18n="don.copy">Copy</span></button>
+                    </dd>
+                  </div>
+                </dl>
               </div>
             </div>
           </section>

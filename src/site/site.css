@@ -372,6 +372,22 @@ main { position: relative; z-index: 1; }
 .door .open-btn i { width: 56px; height: 56px; border-radius: 50%; background: var(--paper); color: var(--ink); display: grid; place-items: center; font-style: normal; font-size: 26px; transition: transform 300ms var(--ease-ui); }
 .door:hover .open-btn i { transform: rotate(90deg); }
 
+/* donate — bank transfer details */
+.donate { margin-top: 20px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 40px; border-radius: var(--r-large); background: var(--blush); color: var(--charcoal); }
+.donate h3 { font-size: clamp(40px, 6vw, 80px); font-weight: 800; letter-spacing: -0.055em; line-height: .9; text-transform: uppercase; color: var(--red); margin: 20px 0 16px; }
+.donate-copy p { max-width: 480px; }
+.donate .donate-note { margin: 14px 0 22px; font-size: 15px; color: var(--slate); }
+.bank { margin: 0; display: grid; gap: 10px; }
+.bank > div { background: var(--paper); border-radius: var(--r-card); padding: 16px 20px; box-shadow: var(--hairline); min-width: 0; }
+.bank dt { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--slate); }
+.bank dd { margin: 4px 0 0; font-size: 20px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.bank-acct dd { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.bank-acct #donate-acct { font-size: 26px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.copy-btn { border: 0; border-radius: var(--r-pill); padding: 10px 18px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 600; transition: background .2s, transform 120ms var(--ease-ui); }
+.copy-btn:hover { background: var(--red); }
+.copy-btn:active { transform: scale(.96); }
+.copy-btn.done { background: #1a7f4b; }
+
 /* drawer */
 .drawer-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(14,12,13,.55); opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease-ui); }
 /* closing snaps (250ms); opening is the deliberate move (450ms) */
@@ -511,6 +527,13 @@ main { position: relative; z-index: 1; }
   .partner-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
+/* six nav links: tighten the pill just above the phone-menu breakpoint so it still fits */
+@media (min-width: 901px) and (max-width: 1040px) {
+  .nav-links a { padding: 10px 7px; font-size: 13.5px; }
+  .brand { padding-right: 12px; margin-right: 6px; }
+  .nav-cta { padding: 11px 14px; font-size: 13.5px; }
+}
+
 @media (max-width: 900px) {
   .nav { left: 12px; right: 12px; width: auto; max-width: none; transform: none; justify-content: space-between; }
   .nav { backdrop-filter: none; background: rgba(23, 19, 21, .96); }
@@ -533,6 +556,7 @@ main { position: relative; z-index: 1; }
   .menu-open .nav-links a:nth-of-type(3) { transition-delay: 60ms; }
   .menu-open .nav-links a:nth-of-type(4) { transition-delay: 90ms; }
   .menu-open .nav-links a:nth-of-type(5) { transition-delay: 120ms; }
+  .menu-open .nav-links a:nth-of-type(6) { transition-delay: 150ms; }
   @starting-style {
     .menu-open .nav-links { opacity: 0; transform: translateY(-6px) scale(.97); }
     .menu-open .nav-links a { opacity: 0; transform: translateY(-4px); }
@@ -553,6 +577,7 @@ main { position: relative; z-index: 1; }
   .founder-card { position: relative; top: 0; }
   .doors { grid-template-columns: 1fr; }
   .door { min-height: 400px; padding: 30px; }
+  .donate { grid-template-columns: 1fr; gap: 28px; padding: 30px; }
   .path-track { grid-template-columns: 1fr; gap: 6px; }
   .path-line { top: 21px; bottom: 21px; left: 21px; right: auto; width: 2px; height: auto; }
   .path-line i { transform-origin: 50% 0; transform: scaleY(var(--p, 0)); }
@@ -591,6 +616,7 @@ main { position: relative; z-index: 1; }
   .partner { font-size: 14px; }
   .partner .mono { width: 46px; height: 46px; font-size: 15px; }
   .form { padding: 26px 20px; }
+  .donate { padding: 26px 20px; }
   .form .row2 { grid-template-columns: 1fr; }
   .founder-card { padding: 28px 24px; }
   .drawer-head, .drawer-body { padding-left: 22px; padding-right: 22px; }

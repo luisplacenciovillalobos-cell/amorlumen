@@ -231,7 +231,28 @@ export function initSite(signal: AbortSignal) {
       if (p.classList.contains("is-open") && innerWidth > 900) { e.stopPropagation(); openPillar(pillars[(pillars.indexOf(p) + 1) % pillars.length]!); }
     }, on);
   });
-  $$(".pillar-cta").forEach((a) => a.addEventListener("click", () => { topicSelect.value = a.dataset["topic"]!; }, on));
+  $$(".pillar-cta, .donate [data-topic]").forEach((a) => a.addEventListener("click", () => { topicSelect.value = a.dataset["topic"]!; }, on));
+
+  /* ---------- donate: copy the account number ---------- */
+  const copyBtn = $<HTMLButtonElement>("#donate-copy");
+  copyBtn.addEventListener("click", async () => {
+    const value = copyBtn.dataset["copy"] ?? "";
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      // clipboard blocked (e.g. non-HTTPS): select the number so it can be copied by hand
+      const sel = getSelection();
+      const range = document.createRange();
+      range.selectNodeContents($("#donate-acct"));
+      sel?.removeAllRanges();
+      sel?.addRange(range);
+      return;
+    }
+    const label = copyBtn.firstElementChild as HTMLElement;
+    label.textContent = I18N.t("don.copied");
+    copyBtn.classList.add("done");
+    later(() => { label.textContent = I18N.t("don.copy"); copyBtn.classList.remove("done"); }, 1800);
+  }, on);
 
   /* ---------- belief flip cards ---------- */
   $$(".belief").forEach((card) => card.addEventListener("click", () => {

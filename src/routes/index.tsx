@@ -468,3 +468,11 @@ const SiteMarkup = memo(function SiteMarkup() {
     </>
   );
 });
+import logo from "../assets/amorlumen-logo.png";
+import deveni from "../assets/team/deveni.jpg";
+import chidubem from "../assets/team/chidubem.jpg";
+import luis from "../assets/team/luis.jpg";
+import dhanee from "../assets/team/dhanee.jpg";
+import nathaniel from "../assets/team/nathaniel.jpg";
+import kyana from "../assets/team/kyana.jpg";
+import chandler from "../assets/team/chandler.jpg";

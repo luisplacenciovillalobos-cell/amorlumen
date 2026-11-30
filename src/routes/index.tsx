@@ -437,7 +437,16 @@ const SiteMarkup = memo(function SiteMarkup() {
                 <li className="reveal" style={{ "--d": ".1s" } as CSSProperties}><a href="https://www.instagram.com/amorlumenfoundation/" target="_blank" rel="noopener">
                   <span className="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span>
                   <span><small>Instagram</small><b>@amorlumenfoundation</b></span></a></li>
-                <li className="reveal" style={{ "--d": ".15s" } as CSSProperties}><div>
+                <li className="reveal" style={{ "--d": ".12s" } as CSSProperties}><a href="https://www.facebook.com/share/1LdjSw7ncf/" target="_blank" rel="noopener">
+                  <span className="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v3.5H8V21h3.5v-7.5H14l.5-3.5h-3V7.8a1 1 0 0 1 1-1H15Z"/></svg></span>
+                  <span><small>Facebook</small><b>AmorLumen Foundation</b></span></a></li>
+                <li className="reveal" style={{ "--d": ".14s" } as CSSProperties}><a href="https://www.linkedin.com/posts/amorlumen_amorlumenfoundation-mentalhealthmatters-musicandmentalhealth-ugcPost-7520832591151869953-3HiR" target="_blank" rel="noopener">
+                  <span className="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.5c0-2 1.3-3 2.7-3s2.3 1 2.3 3V17"/></svg></span>
+                  <span><small>LinkedIn</small><b>AmorLumen</b></span></a></li>
+                <li className="reveal" style={{ "--d": ".16s" } as CSSProperties}><a href="https://www.tiktok.com/@amorlumen" target="_blank" rel="noopener">
+                  <span className="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.3 5 4.5"/></svg></span>
+                  <span><small>TikTok</small><b>@amorlumen</b></span></a></li>
+                <li className="reveal" style={{ "--d": ".18s" } as CSSProperties}><div>
                   <span className="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
                   <span><small data-i18n="contact.based">Based in</small><b>Willemstad, Curaçao</b></span></div></li>
               </ul>

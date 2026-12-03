@@ -10,6 +10,7 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "tw-animate-css";
 @import "./site/site.css";
+@import "./site/info.css";
 @source "../src";
 
 /*

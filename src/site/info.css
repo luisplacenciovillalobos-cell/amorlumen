@@ -1,0 +1,42 @@
+/* Plain text pages (/about, /contact, /privacy, /terms) — see src/site/InfoPage.tsx.
+   Uses the tokens from site.css. */
+.info { min-height: 100vh; display: flex; flex-direction: column; padding: 16px var(--gutter) 24px; }
+.info-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: min(880px, 100%); margin: 0 auto 16px; padding: 8px 4px;
+}
+.info-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--paper); text-decoration: none; font-weight: 700; font-size: 18px; }
+.info-brand img { width: 34px; height: 34px; }
+.info-cta { font-size: 15px; }
+.info-sheet { width: min(880px, 100%); margin: 0 auto; background: var(--paper); border-radius: var(--r-sheet); flex: 1; }
+.info-body { padding: clamp(28px, 6vw, 72px) clamp(20px, 6vw, 80px); color: var(--charcoal); font-size: 17px; line-height: 1.65; }
+.info-body h1 { font-size: clamp(34px, 6vw, 56px); letter-spacing: -0.04em; line-height: 1.02; margin: 18px 0 18px; }
+.info-body h2 { font-size: clamp(21px, 3vw, 26px); letter-spacing: -0.02em; margin: 40px 0 10px; }
+.info-body p, .info-body ul, .info-body ol { margin: 0 0 14px; }
+.info-body ul, .info-body ol { padding-left: 1.2em; }
+.info-body li { margin-bottom: 6px; }
+.info-body a { color: var(--red-press); text-underline-offset: 3px; }
+.info-body strong { color: var(--obsidian); }
+.info-lead { font-size: clamp(19px, 2.4vw, 22px); color: var(--ink); max-width: 46ch; }
+.info-back { display: inline-block; font-size: 14px; font-weight: 600; text-decoration: none; }
+.info-meta { font-size: 14px; color: var(--slate); }
+.info-list { list-style: none; padding: 0 !important; display: grid; gap: 10px; }
+.info-list li { margin: 0; padding: 14px 18px; border-radius: var(--r-card); background: var(--fog); }
+.info-list small { display: block; font-size: 13px; color: var(--slate); }
+.info-list b, .info-list a { font-weight: 600; color: var(--obsidian); overflow-wrap: anywhere; }
+.info-foot {
+  width: min(880px, 100%); margin: 20px auto 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  font-size: 14px; color: var(--pebble);
+}
+.info-foot nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.info-foot a { color: var(--mist); text-decoration: none; }
+.info-foot a:hover { color: var(--paper); }
+
+[data-theme="light"] .info-brand { color: var(--ink); }
+[data-theme="light"] .info-sheet { box-shadow: 0 0 0 1px rgba(14,12,13,.06), 0 40px 80px -50px rgba(14,12,13,.35); }
+[data-theme="light"] .info-foot { color: var(--slate); }
+[data-theme="light"] .info-foot a { color: var(--charcoal); }
+[data-theme="light"] .info-foot a:hover { color: var(--ink); }
+
+/* links to the info pages in the homepage footer */
+.footer-links { display: flex; gap: 18px; flex-wrap: wrap; }

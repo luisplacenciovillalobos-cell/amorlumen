@@ -120,6 +120,7 @@ export const T: Record<string, Record<string, string>> = {
     "form.ok": "Danki! Bo mensahe ta na kaminda. Nos lo tuma kontakto pronto. ♥",
     "form.fail": "Algu a bai robes ora di manda bo mensahe. Por fabor manda nos un email direktamente na",
     "footer.tag": "Kreando un mundu yen di amor, un lus pa biaha.", "footer.top": "Bèk pa ariba ↑",
+    "footer.privacy": "Privasidat", "footer.terms": "Kondishonnan di uso",
   },
 
   /* ---------------- ESPAÑOL ---------------- */
@@ -207,6 +208,7 @@ export const T: Record<string, Record<string, string>> = {
     "form.ok": "¡Gracias! Tu mensaje está en camino. Te contactaremos pronto. ♥",
     "form.fail": "Algo salió mal al enviar tu mensaje. Por favor, escríbenos directamente a",
     "footer.tag": "Creando un mundo lleno de amor, una luz a la vez.", "footer.top": "Volver arriba ↑",
+    "footer.privacy": "Privacidad", "footer.terms": "Términos de uso",
   },
 
   /* ---------------- NEDERLANDS ---------------- */
@@ -294,6 +296,7 @@ export const T: Record<string, Record<string, string>> = {
     "form.ok": "Bedankt! Je bericht is onderweg. We nemen snel contact met je op. ♥",
     "form.fail": "Er ging iets mis bij het versturen van je bericht. Mail ons direct op",
     "footer.tag": "Bouwen aan een wereld vol liefde, één licht tegelijk.", "footer.top": "Terug naar boven ↑",
+    "footer.privacy": "Privacy", "footer.terms": "Gebruiksvoorwaarden",
   },
 };
 

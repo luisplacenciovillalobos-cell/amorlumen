@@ -13,6 +13,8 @@ import photoNathaniel from "@/assets/team/nathaniel.jpg";
 import photoKyana from "@/assets/team/kyana.jpg";
 import photoChandler from "@/assets/team/chandler.jpg";
 import { initSite } from "@/site/interactions";
+import { SITE_URL, homeJsonLd, ldJson } from "@/site/agent";
+import { registerWebMcpTools } from "@/site/webmcp";
 
 const TITLE = "AmorLumen Foundation — Creating a LoVing World | Curaçao";
 const DESCRIPTION =
@@ -35,7 +37,16 @@ export const Route = createFileRoute("/")({
         name: "twitter:description",
         content: "Creating a LoVing World — one young person discovering their light at a time.",
       },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:site_name", content: "AmorLumen Foundation" },
     ],
+    links: [
+      { rel: "canonical", href: `${SITE_URL}/` },
+      // Markdown version and LLM summary for AI agents (served by src/agent-endpoints.ts)
+      { rel: "alternate", type: "text/markdown", href: "/index.md" },
+      { rel: "describedby", type: "text/plain", href: "/llms.txt" },
+    ],
+    scripts: [{ type: "application/ld+json", children: ldJson(homeJsonLd(`${SITE_URL}${logo}`)) }],
   }),
   component: Index,
 });
@@ -46,6 +57,7 @@ function Index() {
   useEffect(() => {
     const ctrl = new AbortController();
     initSite(ctrl.signal);
+    registerWebMcpTools(ctrl.signal); // tools for in-browser AI agents (navigator.modelContext)
     return () => ctrl.abort();
   }, []);
   return <SiteMarkup />;
@@ -481,6 +493,12 @@ const SiteMarkup = memo(function SiteMarkup() {
               <div className="footer-row">
                 <span>© <span id="year"></span> AmorLumen Foundation · Curaçao</span>
                 <span data-i18n="footer.tag">Creating a LoVing World, one light at a time.</span>
+                <nav className="footer-links" aria-label="About, contact and legal">
+                  <a href="/about" data-i18n="nav.about">Who we are</a>
+                  <a href="/contact" data-i18n="nav.contact">Contact</a>
+                  <a href="/privacy" data-i18n="footer.privacy">Privacy</a>
+                  <a href="/terms" data-i18n="footer.terms">Terms</a>
+                </nav>
                 <a href="#top" className="to-top-btn" data-i18n="footer.top">Back to top ↑</a>
               </div>
             </div>

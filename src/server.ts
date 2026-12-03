@@ -1,5 +1,6 @@
 import "./lib/error-capture";
 
+import { decorateHomepage, handleAgentRequest } from "./agent-endpoints";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
@@ -50,9 +51,13 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      // llms.txt, Markdown homepage, MCP server + card (see src/agent-endpoints.ts)
+      const agentResponse = await handleAgentRequest(request);
+      if (agentResponse) return agentResponse;
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return decorateHomepage(request, await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

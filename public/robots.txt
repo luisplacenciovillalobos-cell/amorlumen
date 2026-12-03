@@ -10,5 +10,10 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
+# Content Signals (https://contentsignals.org): search and answering questions with
+# this content are welcome; using it to train AI models is not.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+
+Sitemap: https://amorlumenfoundation.org/sitemap.xml

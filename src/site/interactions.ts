@@ -6,6 +6,7 @@ import { SITE_CONFIG } from "./config";
 import { sendContactMessage } from "./contact.functions";
 import { createI18n } from "./i18n";
 import { initLightField } from "./lightfield";
+import type { AgentSubmitEvent } from "./webmcp";
 
 export function initSite(signal: AbortSignal) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -352,8 +353,14 @@ export function initSite(signal: AbortSignal) {
 
   /* ---------- contact form → email (Resend, via server function) ---------- */
   const form = $<HTMLFormElement>("#contact-form"), status = $("#form-status"), submit = $<HTMLButtonElement>("#f-submit");
-  form.addEventListener("submit", async (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
+    const run = sendForm();
+    // an AI agent submitted the form through WebMCP: hand it the outcome (see src/site/webmcp.ts)
+    const ev = e as AgentSubmitEvent;
+    if (ev.agentInvoked && typeof ev.respondWith === "function") ev.respondWith(run);
+  }, on);
+  async function sendForm(): Promise<string> {
     status.className = "form-status"; status.textContent = "";
     let ok = true;
     $$<HTMLInputElement>("[required]", form).forEach((f) => {
@@ -361,12 +368,13 @@ export function initSite(signal: AbortSignal) {
       f.closest(".field")!.classList.toggle("invalid", bad);
       if (bad) ok = false;
     });
-    if (!ok) { status.classList.add("err"); status.textContent = I18N.t("form.err"); return; }
+    if (!ok) { status.classList.add("err"); status.textContent = I18N.t("form.err"); return "Not sent: a name, a valid email address and a message are all required."; }
     const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
       const topic = form.elements.namedItem("topic") as HTMLSelectElement;
-    if (field("_honey").value) return; // bot
+    if (field("_honey").value) return "Not sent."; // bot
 
     const topicEn = topic.options[topic.selectedIndex]?.dataset["en"] ?? topic.value;
+    const replyTo = field("email").value.trim();
     submit.classList.add("loading"); submit.disabled = true;
     try {
       await sendContactMessage({
@@ -383,13 +391,15 @@ export function initSite(signal: AbortSignal) {
       const msg = I18N.t("form.ok").replace(/\s*♥\s*$/, "");
       status.innerHTML = `${msg} <span class="beat" aria-hidden="true">♥</span>`;
       LightField.pulse();
+      return `Message sent. The AmorLumen team will reply to ${replyTo}.`;
     } catch {
       status.classList.add("err");
       status.innerHTML = `${I18N.t("form.fail")} <a href="mailto:${SITE_CONFIG.contactEmail}">${SITE_CONFIG.contactEmail}</a>.`;
+      return `Not sent: something went wrong. Please email ${SITE_CONFIG.contactEmail} directly.`;
     } finally {
       submit.classList.remove("loading"); submit.disabled = false;
     }
-  }, on);
+  }
   $$(".field input, .field textarea", form).forEach((f) => f.addEventListener("input", () => f.closest(".field")!.classList.remove("invalid"), on));
 
   /* ---------- start ---------- */

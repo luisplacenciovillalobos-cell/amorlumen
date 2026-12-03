@@ -430,7 +430,7 @@ ${ORG.sameAs.map((u) => `- ${u}`).join("\n")}
 
 - [MCP server card](${SITE_URL}/.well-known/mcp/server-card.json): read-only MCP server at ${SITE_URL}/mcp (Streamable HTTP, no authentication)
 - [Sitemap](${SITE_URL}/sitemap.xml)
-- In the browser, the homepage registers WebMCP tools (navigator.modelContext) for organization info and for sending a message through the contact form.
+- In the browser, the homepage offers WebMCP tools (navigator.modelContext): get_organization_info, and the contact form as the declarative tool send_contact_message.
 `;
 }
 

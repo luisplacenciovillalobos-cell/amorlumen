@@ -14,7 +14,7 @@ import photoKyana from "@/assets/team/kyana.jpg";
 import photoChandler from "@/assets/team/chandler.jpg";
 import { initSite } from "@/site/interactions";
 import { SITE_URL, homeJsonLd, ldJson } from "@/site/agent";
-import { registerWebMcpTools } from "@/site/webmcp";
+import { CONTACT_TOOL, WEBMCP_BOOTSTRAP } from "@/site/webmcp";
 
 const TITLE = "AmorLumen Foundation — Creating a LoVing World | Curaçao";
 const DESCRIPTION =
@@ -46,7 +46,11 @@ export const Route = createFileRoute("/")({
       { rel: "alternate", type: "text/markdown", href: "/index.md" },
       { rel: "describedby", type: "text/plain", href: "/llms.txt" },
     ],
-    scripts: [{ type: "application/ld+json", children: ldJson(homeJsonLd(`${SITE_URL}${logo}`)) }],
+    scripts: [
+      { type: "application/ld+json", children: ldJson(homeJsonLd(`${SITE_URL}${logo}`)) },
+      // WebMCP tool for in-browser AI agents, registered before the app starts (src/site/webmcp.ts)
+      { children: WEBMCP_BOOTSTRAP },
+    ],
   }),
   component: Index,
 });
@@ -56,8 +60,12 @@ function Index() {
   // are applied to it in the browser once it is on screen.
   useEffect(() => {
     const ctrl = new AbortController();
-    initSite(ctrl.signal);
-    registerWebMcpTools(ctrl.signal); // tools for in-browser AI agents (navigator.modelContext)
+    try {
+      initSite(ctrl.signal);
+    } catch (err) {
+      // e.g. no canvas in a headless browser: keep the (server-rendered) page instead of the error screen
+      console.error(err);
+    }
     return () => ctrl.abort();
   }, []);
   return <SiteMarkup />;
@@ -463,15 +471,15 @@ const SiteMarkup = memo(function SiteMarkup() {
                   <span><small data-i18n="contact.based">Based in</small><b>Willemstad, Curaçao</b></span></div></li>
               </ul>
 
-              <form className="form reveal" id="contact-form" style={{ "--d": ".08s" } as CSSProperties} noValidate>
+              <form className="form reveal" id="contact-form" style={{ "--d": ".08s" } as CSSProperties} noValidate toolname={CONTACT_TOOL.name} tooldescription={CONTACT_TOOL.description}>
                 <h3 data-i18n="form.title">Send us a message</h3>
                 <div className="row2">
-                  <div className="field"><label htmlFor="f-name" data-i18n="form.name">Your name</label><input id="f-name" name="name" type="text" placeholder="Jane Doe" required autoComplete="name" /></div>
-                  <div className="field"><label htmlFor="f-email" data-i18n="form.email">Email address</label><input id="f-email" name="email" type="email" placeholder="you@example.com" required autoComplete="email" /></div>
+                  <div className="field"><label htmlFor="f-name" data-i18n="form.name">Your name</label><input id="f-name" name="name" type="text" placeholder="Jane Doe" required autoComplete="name" toolparamdescription="The sender's name" /></div>
+                  <div className="field"><label htmlFor="f-email" data-i18n="form.email">Email address</label><input id="f-email" name="email" type="email" placeholder="you@example.com" required autoComplete="email" toolparamdescription="Email address the team should reply to" /></div>
                 </div>
                 <div className="field">
                   <label htmlFor="f-topic" data-i18n="form.topic">I'm reaching out about</label>
-                  <select id="f-topic" name="topic">
+                  <select id="f-topic" name="topic" toolparamdescription="What the message is about">
                     <option value="school" data-i18n="form.o1">Invite AmorLumen to my school</option>
                     <option value="partner" data-i18n="form.o2">Partnership or sponsorship</option>
                     <option value="donation" data-i18n="form.o3">Donation</option>
@@ -479,7 +487,7 @@ const SiteMarkup = memo(function SiteMarkup() {
                     <option value="other" data-i18n="form.o5">Something else</option>
                   </select>
                 </div>
-                <div className="field"><label htmlFor="f-msg" data-i18n="form.msg">Your message</label><textarea id="f-msg" name="message" placeholder="Tell us a bit about what you have in mind…" data-i18n-attr="placeholder:form.msgPh" required></textarea></div>
+                <div className="field"><label htmlFor="f-msg" data-i18n="form.msg">Your message</label><textarea id="f-msg" name="message" placeholder="Tell us a bit about what you have in mind…" data-i18n-attr="placeholder:form.msgPh" required toolparamdescription="The message itself"></textarea></div>
                 <input className="hp" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                 <button className="btn" type="submit" id="f-submit"><span className="label" data-i18n="form.send">Send message</span><span className="arrow">→</span><span className="spinner"></span></button>
                 <p className="form-status" id="form-status" role="status" aria-live="polite"></p>

@@ -195,6 +195,17 @@ main { position: relative; z-index: 1; }
 .hero-title .line { display: block; overflow: hidden; padding: .03em .02em; }
 .hero-title .char { display: inline-block; transform: translateY(105%); animation: rise .7s var(--ease-out) forwards; animation-delay: calc(.25s + var(--i) * 22ms); }
 .hero-title .v { color: var(--red); }
+/* the red V of "LoVing" pops into a heart after the letters rise, then beats now and then */
+/* the heart is as tall as the capitals, so it is wider than the V: the slot widens as it pops (make-room)
+   to keep the same gap to the O and the I as the letters keep to each other (≈ .07em) */
+.hero-title .v.heart { position: relative; animation: rise .7s var(--ease-out) forwards, v-out .2s ease forwards, make-room .35s var(--ease-out) forwards; animation-delay: calc(.25s + var(--i) * 22ms), 1.35s, 1.3s; }
+/* 24-unit viewBox, ink 18.35 units tall: .9155em makes the ink the capital height (.70em);
+   nudged right to sit centred between the visible edges of the O and the I */
+.hero-title .heart-svg { position: absolute; left: calc(50% + .045em); top: 50%; width: .9155em; height: .9155em; margin: -.4578em 0 0 -.4578em; fill: var(--red); transform: scale(0); animation: heart-pop .65s cubic-bezier(.34, 1.56, .64, 1) 1.3s forwards, heart-beat 3s ease-in-out 2.4s infinite; }
+@keyframes v-out { to { color: transparent; } }
+@keyframes make-room { to { margin-inline: .09em; } }
+@keyframes heart-pop { 0% { transform: scale(0) rotate(-18deg); } 60% { transform: scale(1.12) rotate(6deg); } 100% { transform: scale(1); } }
+@keyframes heart-beat { 0%, 40%, 100% { transform: scale(1); } 10% { transform: scale(1.08); } 25% { transform: scale(1.04); } }
 @keyframes rise { to { transform: none; } }
 .hero-lead { margin-top: 28px; max-width: 520px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; color: var(--mist); opacity: 0; animation: fade-up .5s .55s var(--ease-out) forwards; }
 .hero-lead strong { color: var(--paper); }

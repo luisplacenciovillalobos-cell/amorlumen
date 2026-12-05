@@ -32,6 +32,8 @@ export function initSite(signal: AbortSignal) {
   $$<HTMLOptionElement>("#f-topic option").forEach((o) => { o.dataset["en"] = o.textContent || ""; });
 
   /* ---------- hero title: split into letters (^…^ = red letters) ---------- */
+  const HEART_SVG =
+    '<svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
   function splitHero() {
     let i = 0;
     $$(".hero-title .line").forEach((line) => {
@@ -49,6 +51,11 @@ export function initSite(signal: AbortSignal) {
           s.style.setProperty("--i", String(i++));
           s.textContent = ch;
           s.setAttribute("aria-hidden", "true");
+          // the brand's red V pops into a heart once the title has risen (see .heart in site.css)
+          if (red && ch === "V") {
+            s.classList.add("heart");
+            s.insertAdjacentHTML("beforeend", HEART_SVG);
+          }
           wrap.appendChild(s);
         }
         line.appendChild(wrap);

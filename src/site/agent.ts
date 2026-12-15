@@ -31,6 +31,7 @@ export const ORG = {
     "https://www.instagram.com/amorlumenfoundation/",
     "https://www.facebook.com/share/1LdjSw7ncf/",
     "https://www.tiktok.com/@amorlumen",
+    "https://ocbn.org/member/cmxj9e689040tl90kbwinxz3j",
   ],
   donation: {
     bank: "MCB Curaçao",

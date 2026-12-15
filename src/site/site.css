@@ -272,7 +272,7 @@ main { position: relative; z-index: 1; }
 .approach-intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: end; }
 .approach-intro p { font-size: 19px; }
 .age-badge { display: inline-flex; align-items: baseline; gap: 10px; margin-top: 24px; padding: 10px 20px; border-radius: var(--r-pill); background: var(--red); color: var(--paper); font-weight: 600; }
-.age-badge b { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: -0.03em; }
+.age-badge b { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: 0.04em; }
 /* program topics — horizontal accordion (desktop), vertical accordion (mobile) */
 .pillars { display: flex; gap: 12px; margin-top: 72px; height: 460px; }
 .pillar {

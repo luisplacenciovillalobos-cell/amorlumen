@@ -22,6 +22,7 @@ const SOCIAL = [
     href: "https://www.linkedin.com/posts/amorlumen_amorlumenfoundation-mentalhealthmatters-musicandmentalhealth-ugcPost-7520832591151869953-3HiR",
   },
   { label: "TikTok", handle: "@amorlumen", href: "https://www.tiktok.com/@amorlumen" },
+  { label: "OCBN", handle: "One Caribbean Business Network", href: "https://ocbn.org/member/cmxj9e689040tl90kbwinxz3j" },
 ];
 
 export const Route = createFileRoute("/contact")({

@@ -468,7 +468,7 @@ const SiteMarkup = memo(function SiteMarkup() {
                   <span><small>TikTok</small><b>@amorlumen</b></span></a></li>
                 <li className="reveal" style={{ "--d": ".18s" } as CSSProperties}><a href="https://ocbn.org/member/cmxj9e689040tl90kbwinxz3j" target="_blank" rel="noopener">
                   <span className="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></span>
-                  <span><small>OCBN</small><b>One Caribbean Business Network</b></span></a></li>
+                  <span><small>OCBN</small><b>AmorLumen Foundation</b></span></a></li>
                 <li className="reveal" style={{ "--d": ".2s" } as CSSProperties}><div>
                   <span className="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
                   <span><small data-i18n="contact.based">Based in</small><b>Willemstad, Curaçao</b></span></div></li>

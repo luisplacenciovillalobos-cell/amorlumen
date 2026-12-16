@@ -213,14 +213,15 @@ export function initSite(signal: AbortSignal) {
 
   /* ---------- program topics: one open at a time ---------- */
   const pillars = $$("#pillars .pillar");
+  const stacked = () => innerWidth < 1024; // matches the stacked pillar layout in site.css
   const topicSelect = $<HTMLSelectElement>("#f-topic");
   function openPillar(target: HTMLElement) {
     pillars.forEach((p) => {
-      const open = p === target ? !(innerWidth <= 900 && p.classList.contains("is-open")) : false;
+      const open = p === target ? !(stacked() && p.classList.contains("is-open")) : false;
       const changed = p.classList.contains("is-open") !== open;
       p.classList.toggle("is-open", open);
       $(".pillar-head", p).setAttribute("aria-expanded", String(open));
-      if (changed && innerWidth > 900 && !reduceMotion) {
+      if (changed && !stacked() && !reduceMotion) {
         // the title switches between vertical and horizontal; hide the jump with a short,
         // interruptible fade (a transition, so rapid clicks continue from the current value)
         const h = $("h3", p);
@@ -232,11 +233,11 @@ export function initSite(signal: AbortSignal) {
   }
   pillars.forEach((p) => {
     $(".pillar-head", p).addEventListener("click", () => {
-      if (p.classList.contains("is-open") && innerWidth > 900) return; // desktop: keep one open
+      if (p.classList.contains("is-open") && !stacked()) return; // desktop: keep one open
       openPillar(p);
     }, on);
     $(".toggle", p).addEventListener("click", (e) => {
-      if (p.classList.contains("is-open") && innerWidth > 900) { e.stopPropagation(); openPillar(pillars[(pillars.indexOf(p) + 1) % pillars.length]!); }
+      if (p.classList.contains("is-open") && !stacked()) { e.stopPropagation(); openPillar(pillars[(pillars.indexOf(p) + 1) % pillars.length]!); }
     }, on);
   });
   $$(".pillar-cta, .donate [data-topic]").forEach((a) => a.addEventListener("click", () => { topicSelect.value = a.dataset["topic"]!; }, on));

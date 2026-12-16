@@ -275,9 +275,9 @@ main { position: relative; z-index: 1; }
 .age-badge { display: inline-flex; align-items: baseline; gap: 10px; margin-top: 24px; padding: 10px 20px; border-radius: var(--r-pill); background: var(--red); color: var(--paper); font-weight: 600; }
 .age-badge b { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: 0.04em; }
 /* program topics — horizontal accordion (desktop), vertical accordion (mobile) */
-.pillars { display: flex; gap: 12px; margin-top: 72px; height: 460px; }
+.pillars { display: flex; gap: 12px; margin-top: 72px; min-height: 460px; }
 .pillar {
-  position: relative; flex: 1; min-width: 0; overflow: hidden; isolation: isolate;
+  position: relative; flex: 1; min-width: 0; overflow: hidden; isolation: isolate; container-type: inline-size;
   background: rgba(34,28,31,.9); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07);
   border-radius: var(--r-large); display: flex; flex-direction: column; justify-content: space-between;
   transition: flex .45s var(--ease-io), background .3s, box-shadow .3s;
@@ -299,8 +299,8 @@ main { position: relative; z-index: 1; }
 .pillar .toggle::after { transform: rotate(90deg); }
 .pillar:not(.is-open):hover .toggle { background: var(--red); box-shadow: none; transform: rotate(90deg); }
 
-.pillar.is-open .pillar-head { position: relative; inset: auto; flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; padding: 26px 28px 0; cursor: default; }
-.pillar.is-open h3 { writing-mode: horizontal-tb; transform: none; white-space: normal; font-size: clamp(30px, 3vw, 42px); padding-right: 50px; }
+.pillar.is-open .pillar-head { position: relative; inset: auto; flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; padding: 26px 28px 8px; cursor: default; }
+.pillar.is-open h3 { writing-mode: horizontal-tb; transform: none; white-space: normal; max-height: none; font-size: clamp(30px, 3vw, 42px); font-size: clamp(22px, min(3vw, (100cqi - 150px) / 9), 42px); padding-right: 36px; }
 .pillar.is-open .toggle { top: 28px; transform: rotate(45deg); background: rgba(255,255,255,.16); box-shadow: none; cursor: pointer; }
 .pillar-body { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s var(--ease-io), opacity .2s; }
 .pillar-body > div { overflow: hidden; min-height: 0; min-width: 340px; padding: 0 28px; }
@@ -546,6 +546,19 @@ main { position: relative; z-index: 1; }
   .nav-cta { padding: 11px 14px; font-size: 13.5px; }
 }
 
+/* program pillars: the side-by-side accordion needs about 1024px; below that they stack */
+@media (max-width: 1023px) {
+  .pillars { flex-direction: column; min-height: 0; }
+  .pillar, .pillar.is-open { flex: none; }
+  .pillar-head, .pillar.is-open .pillar-head { position: relative; inset: auto; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; padding: 18px 20px; }
+  .pillar h3, .pillar.is-open h3 { writing-mode: horizontal-tb; transform: none; white-space: normal; max-height: none; font-size: 22px; font-size: clamp(18px, (100cqi - 142px) / 9, 22px); padding-right: 46px; }
+  .pillar .toggle, .pillar.is-open .toggle { top: 50%; right: 18px; margin-top: -19px; }
+  .pillar.is-open .pillar-head { padding-bottom: 6px; }
+  .pillar-body > div { min-width: 0; padding: 0 20px; }
+  .pillar.is-open .pillar-body > div { padding-bottom: 22px; }
+  .pillar-lead { font-size: 17px; }
+}
+
 @media (max-width: 900px) {
   .nav { left: 12px; right: 12px; width: auto; max-width: none; transform: none; justify-content: space-between; }
   .nav { backdrop-filter: none; background: rgba(23, 19, 21, .96); }
@@ -595,16 +608,6 @@ main { position: relative; z-index: 1; }
   .path-line i { transform-origin: 50% 0; transform: scaleY(var(--p, 0)); }
   .path-step { padding: 0 0 30px 68px; }
   .member-lead { grid-template-columns: 1fr; }
-
-  .pillars { flex-direction: column; height: auto; }
-  .pillar, .pillar.is-open { flex: none; }
-  .pillar-head, .pillar.is-open .pillar-head { position: relative; inset: auto; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; padding: 18px 20px; }
-  .pillar h3, .pillar.is-open h3 { writing-mode: horizontal-tb; transform: none; white-space: normal; font-size: 22px; padding-right: 46px; }
-  .pillar .toggle, .pillar.is-open .toggle { top: 50%; right: 18px; margin-top: -19px; }
-  .pillar.is-open .pillar-head { padding-bottom: 6px; }
-  .pillar-body > div { min-width: 0; padding: 0 20px; }
-  .pillar.is-open .pillar-body > div { padding-bottom: 22px; }
-  .pillar-lead { font-size: 17px; }
 
   .impact-grid { grid-template-columns: 1fr; gap: 0; }
   .impact-stage { order: -1; }

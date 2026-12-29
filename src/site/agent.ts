@@ -127,6 +127,7 @@ export const TEAM = [
   { name: "Nathaniel de Lima", roles: ["Initiator", "Content Creator", "Editor"] },
   { name: "Kyana Ling", roles: ["Presenter", "Initiator", "Financial Management"] },
   { name: "Chandler Martis", roles: ["Presenter", "Initiator"] },
+  { name: "Deshawn Clementina", roles: ["Initiator", "Content Creator"] },
 ];
 
 export const PARTNERS = [
